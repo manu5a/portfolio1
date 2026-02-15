@@ -4,8 +4,8 @@ const projects = [
     description:
       "FastAPI + embeddings pipeline that scores resume-to-JD match, highlights missing skills, and generates improvement suggestions.",
     stack: ["FastAPI", "Python", "Embeddings", "React", "Docker"],
-    demoUrl: "#", // will replace after deployment
-    githubUrl: "https://github.com/manu5a", // replace with repo later
+    demoUrl: null,
+    githubUrl: "https://github.com/manu5a/ai-resume-matcher",
     status: "In progress",
   },
   {
@@ -13,8 +13,8 @@ const projects = [
     description:
       "SaaS-style tracker to manage applications, statuses, notes, and analytics—built like a real product with clean UI and API.",
     stack: ["FastAPI", "PostgreSQL", "React", "Auth", "Docker"],
-    demoUrl: "#",
-    githubUrl: "https://github.com/manu5a",
+    demoUrl: null,
+    githubUrl: "https://github.com/manu5a/job-tracker",
     status: "Planned",
   },
   {
@@ -22,8 +22,8 @@ const projects = [
     description:
       "Practical automation utilities for common IT workflows: logging issues, categorizing, generating reports, and reducing manual effort.",
     stack: ["Python", "CLI", "FastAPI", "Logging"],
-    demoUrl: "#",
-    githubUrl: "https://github.com/manu5a",
+    demoUrl: null,
+    githubUrl: "https://github.com/manu5a/support-automation-tool",
     status: "Planned",
   },
 ];
@@ -107,7 +107,7 @@ export default function App() {
       <section id="projects" className="mx-auto max-w-5xl px-4 pb-12">
         <h2 className="text-xl font-semibold">Projects</h2>
         <p className="mt-2 text-slate-300">
-          Each project includes a live demo and GitHub repo. I build them in a production style: API, docs, and deployment.
+          Each project will include a live demo and GitHub repo. Built in production style: API, docs, deployment.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -132,12 +132,21 @@ export default function App() {
               </div>
 
               <div className="mt-5 flex gap-3">
-                <a
-                  href={p.demoUrl}
-                  className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:opacity-90"
-                >
-                  Live Demo
-                </a>
+                {p.demoUrl ? (
+                  <a
+                    href={p.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-slate-950 hover:opacity-90"
+                  >
+                    Live Demo
+                  </a>
+                ) : (
+                  <span className="rounded-xl border border-white/20 px-4 py-2 text-sm font-medium text-slate-300">
+                    Demo coming soon
+                  </span>
+                )}
+
                 <a
                   href={p.githubUrl}
                   target="_blank"
@@ -147,10 +156,6 @@ export default function App() {
                   GitHub
                 </a>
               </div>
-
-              <p className="mt-3 text-xs text-slate-400">
-                Demo links will be updated when deployed.
-              </p>
             </div>
           ))}
         </div>
@@ -180,9 +185,6 @@ export default function App() {
       <section id="contact" className="mx-auto max-w-5xl px-4 pb-16">
         <div className="rounded-2xl border border-white/10 bg-white/5 p-7">
           <h2 className="text-xl font-semibold">Contact</h2>
-          <p className="mt-2 text-slate-300">
-            If you want a walkthrough of any demo or repo, contact me:
-          </p>
 
           <div className="mt-4 flex flex-col gap-2 text-sm">
             <a className="text-slate-200 hover:text-white" href="mailto:manojarigachetta@gmail.com">
@@ -194,7 +196,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn: manoj-kumar-arigachetta-ai
+              LinkedIn
             </a>
             <a
               className="text-slate-200 hover:text-white"
@@ -202,7 +204,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              GitHub: manu5a
+              GitHub
             </a>
           </div>
         </div>
@@ -210,7 +212,7 @@ export default function App() {
 
       <footer className="border-t border-white/10 py-6">
         <div className="mx-auto max-w-5xl px-4 text-xs text-slate-400">
-          © {new Date().getFullYear()} Manoj Kumar Arigachetta • Built with React + Tailwind
+          © {new Date().getFullYear()} Manoj Kumar Arigachetta • React + Tailwind Portfolio
         </div>
       </footer>
     </div>
